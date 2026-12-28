@@ -1,0 +1,22 @@
+[
+ {"question":"R042 修到哪了","intent":"ticket"},
+ {"question":"本人工单 R042 的进度","intent":"ticket"},
+ {"question":"帮我查 R043","intent":"ticket"},
+ {"question":"r042 当前状态","intent":"ticket"},
+ {"question":"工单状态","intent":"ticket"},
+ {"question":"查单","intent":"ticket"},
+ {"question":"查工单进度","intent":"ticket"},
+ {"question":"我最近一单修到哪了","intent":"latest"},
+ {"question":"最新的报修记录","intent":"latest"},
+ {"question":"上一单怎么样了","intent":"latest"},
+ {"question":"最后一单修好了吗","intent":"latest"},
+ {"question":"宿舍水龙头坏了怎么报修","intent":"guide"},
+ {"question":"如何报修","intent":"guide"},
+ {"question":"报修流程是什么","intent":"guide"},
+ {"question":"怎么查询工单进度","intent":"guide"},
+ {"question":"如何查询本人的记录","intent":"guide"},
+ {"question":"查询权限有哪些","intent":"guide"},
+ {"question":"明天天气如何","intent":"unknown"},
+ {"question":"你好","intent":"unknown"},
+ {"question":"食堂菜单","intent":"unknown"}
+]

@@ -1,0 +1,6 @@
+[project]
+name = "campus-repair-ai"
+version = "1.0.0"
+description = "校园报修 AI 助手教学工程"
+requires-python = ">=3.10"
+dependencies = []

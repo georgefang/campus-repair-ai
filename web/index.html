@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校园报修 AI 助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#15243c;font:16px/1.7 system-ui,sans-serif}main{max-width:1000px;margin:50px auto;padding:24px}header{margin-bottom:24px}small{color:#61718b}h1{font-size:34px;margin:8px 0}.layout{display:grid;grid-template-columns:260px 1fr;gap:22px}section,aside{background:white;border:1px solid #e1e7f0;border-radius:18px;padding:24px}input,textarea,button{font:inherit;border-radius:9px;padding:10px;border:1px solid #ccd6e4}input,textarea{width:100%;margin:6px 0 12px}button{cursor:pointer;background:#215bcd;color:white}button:disabled{opacity:.5}aside button{width:100%;margin-bottom:8px}.example{background:#edf3ff;color:#244d94;text-align:left;font-size:14px}.messages{min-height:320px;max-height:520px;overflow:auto}.msg{white-space:pre-wrap;padding:12px 15px;margin-bottom:12px;background:#f1f5fb;border-radius:10px}.user{background:#e2edff}.meta{font-size:12px;color:#697b94}.error{color:#ad342c}label{font-size:14px}footer{font-size:13px;color:#61718b;margin-top:22px}@media(max-width:700px){main{margin:10px auto}.layout{grid-template-columns:1fr}}
+</style>
+<main><header><small>CAMPUS SERVICES · 教学工程</small><h1>校园报修 AI 助手</h1><p>查阅报修指南，了解本人工单进度。</p></header><div class="layout"><aside>
+<h3>演示账号登录</h3><p id="identity" role="status">当前未登录</p><form id="login"><label>账号（A 或 B）<input id="username" autocomplete="username" required></label><label>密码<input id="password" type="password" autocomplete="current-password" required></label><button>登录</button></form><button id="logout" hidden>退出登录</button><p id="loginStatus" role="status"></p>
+<h3>试着问问</h3><button class="example">宿舍水龙头坏了，怎么报修？</button><button class="example">R042 修到哪了？</button><button class="example">我最近一单修到哪了？</button></aside>
+<section><div id="messages" class="messages" aria-live="polite"><div class="msg">你好！指南问答无需登录，查询工单请先登录。这里的指南和工单均为教学示例。</div></div><form id="chat"><label for="question">你的问题</label><textarea id="question" rows="3" maxlength="1000" placeholder="例如：R042 修到哪了？" required></textarea><button id="send">发送</button></form></section></div><footer>首版支持本人查询与指南问答。实际报修流程请以学校正式指南为准。</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,body){const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'campus-repair'},body:JSON.stringify(body)});const result=await response.json();return {ok:response.ok,...result};}
+function identity(user){$('identity').textContent=user?'已登录：同学 '+user:'当前未登录';$('login').hidden=!!user;$('logout').hidden=!user;}
+function message(text,user=false){const el=document.createElement('div');el.className='msg'+(user?' user':'');el.textContent=text;$('messages').append(el);el.scrollIntoView({block:'nearest'});}
+$('login').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/login',{username:$('username').value,password:$('password').value});$('loginStatus').textContent=r.ok?'登录成功':r.answer;if(r.ok){identity(r.user);$('password').value='';}}catch{$('loginStatus').textContent='网络连接失败，请重试';}};
+$('logout').onclick=async()=>{try{const r=await api('/api/logout',{});if(r.ok)identity(null);}catch{$('loginStatus').textContent='退出失败，请重试';}};
+$('chat').onsubmit=async e=>{e.preventDefault();const q=$('question').value.trim();if(!q)return;message(q,true);$('question').value='';$('send').disabled=true;try{const r=await api('/api/chat',{message:q});message(r.answer);if(r.request_id){const el=document.createElement('p');el.className='meta';el.textContent='请求编号：'+r.request_id;$('messages').append(el);}}catch{message('连接失败，请稍后重试。');}finally{$('send').disabled=false;}};
+document.querySelectorAll('.example').forEach(b=>b.onclick=()=>{$('question').value=b.textContent;$('question').focus();});api('/api/me').then(r=>identity(r.user)).catch(()=>{});
+</script></html>
