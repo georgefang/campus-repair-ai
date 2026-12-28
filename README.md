@@ -69,3 +69,17 @@ docs/           接口、验收、课件映射和交接说明
 首版只提供查询，不创建、取消、修改或代查工单。HTTP 服务与环境变量口令认证仅适用于本机教学；上线前需要生产 Web 服务、统一身份认证、HTTPS、限流、审计、监控及真实指南评审。当前会话保存在内存，重启失效；不适合多进程共享。内置 HTTP 服务不面向公网开放。
 
 服务输出 JSON 日志，记录请求编号、响应码、服务不可用类型与耗时，不记录口令、Cookie 或完整提问。代码、提示词和工具版本均为 `1.0.0`。详情见 `docs/ACCEPTANCE.md` 与 `docs/API.md`。
+
+## 后台运行
+
+首次运行先执行 `cp .env.example .env`。脚本会优先使用工程内 `.venv/bin/python`，否则使用 `python3`；可通过 `PYTHON_BIN` 指定解释器。
+
+```bash
+./run.sh start    # 后台启动（直接 ./run.sh 也可）
+./run.sh status   # 查看状态
+./run.sh logs     # 持续查看日志，Ctrl+C 只退出日志查看
+./run.sh stop     # 停止服务
+./run.sh restart  # 重启服务
+```
+
+进程编号保存在 `runtime/app.pid`，日志追加到 `runtime/app.log`。脚本支持从任意目录调用，关闭终端后服务继续运行；不会设置开机自启。`status` 在服务未运行时返回退出码 1。启动检查确认进程存活，实际就绪状态可通过 `/health` 验证。
