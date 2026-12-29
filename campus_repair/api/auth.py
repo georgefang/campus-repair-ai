@@ -3,8 +3,9 @@ import time
 import threading
 import hmac
 
+TTL = 3600
 class Sessions:
-    def __init__(self, passwords, ttl=3600):
+    def __init__(self, passwords, ttl=TTL):
         self.passwords, self.ttl = passwords, ttl
         self.records = {}
         self.lock = threading.Lock()

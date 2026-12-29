@@ -11,6 +11,7 @@ from campus_repair.services.tickets import BusinessError
 LOG = logging.getLogger("campus_repair")
 
 SUCCESS_STATUS = 200
+SERVER_WRONG = 500
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     def __init__(self, address, agent, sessions):
@@ -74,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(exc.status, {"answer": exc.message, "error": exc.message})
         except Exception:
             LOG.exception("unexpected_error request_id=%s", self.request_id)
-            self.respond(500, {"answer": "服务出现异常，请稍后重试"})
+            self.respond(SERVER_WRONG, {"answer": "服务出现异常，请稍后重试"})
 
     do_GET = handle_request
     do_POST = handle_request
