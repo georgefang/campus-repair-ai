@@ -10,6 +10,7 @@ from campus_repair.services.tickets import BusinessError
 
 LOG = logging.getLogger("campus_repair")
 
+SUCCESS_STATUS = 200
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     def __init__(self, address, agent, sessions):
@@ -83,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
         user = self.server.sessions.user(self.token())
         if self.command == "GET":
             if path == "/":
-                return self.respond(200, (ROOT / "web/index.html").read_text(encoding="utf-8"), html=True)
+                return self.respond(SUCCESS_STATUS, (ROOT / "web/index.html").read_text(encoding="utf-8"), html=True)
             if path == "/health":
                 return self.respond(200, {"status": "ok", "version": "1.0.0"})
             if path == "/api/me":
